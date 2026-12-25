@@ -10,6 +10,8 @@ Es una web estática: `index.html`, `og.jpg` y `assets/`. No necesita compilaci�
 
 **Vercel:** entra en [vercel.com/new](https://vercel.com/new), importa este repositorio, deja las opciones por defecto (Framework Preset: Other) y pulsa Deploy. Cada push a `main` la actualiza.
 
+**Cloudflare, en una ruta de tu dominio:** crea un Worker con `cloudflare/worker.js` y asígnale la ruta `TU-DOMINIO/rtk-internet-jedis*`. Lee los archivos de `main`, así que cada push se ve en unos 5 minutos.
+
 La imagen de la vista previa de WhatsApp se lee de este repositorio, así que funciona en cualquier dominio.
 
 ## Editarla
