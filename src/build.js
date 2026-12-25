@@ -1,8 +1,10 @@
 // Genera ../index.html a partir de plantilla.html, las muestras y las etiquetas para WhatsApp.
-// Uso: npm install && npm run build. Con otro dominio: SITE_URL=https://ejemplo.com npm run build
+// Uso: npm install && npm run build. La imagen de WhatsApp sale del repo, así que sirve en cualquier dominio.
+// Opcional, si hay dominio definitivo: SITE_URL=https://ejemplo.com npm run build
 const fs=require('fs'),path=require('path'),{getEncoding}=require('js-tiktoken'),e=getEncoding('o200k_base'),n=t=>e.encode(t).length;
 const at=(...p)=>path.join(__dirname,...p);
-const url=(process.env.SITE_URL||'https://internet-jedis-caveman-rtk.vercel.app').replace(/\/$/,'');
+const url=(process.env.SITE_URL||'').replace(/\/$/,'');
+const img=url?url+'/og.jpg':'https://raw.githubusercontent.com/Oneknobmedia/guia-html-de-caveman-y-rtk/main/og.jpg';
 const rd=f=>fs.readFileSync(at('muestras',f+'.txt'),'utf8').trim();
 const S=[
 {name:'Tests',tool:'RTK',raw:rd('tests-sin-rtk'),cut:rd('tests-con-rtk'),note:'Salida real de 41 tests de Python con rtk 1.4.0.'},
@@ -12,14 +14,12 @@ const S=[
 S[3].raw=S[2].raw;for(const s of S){s.rn=n(s.raw);s.cn=n(s.cut);console.log(s.name,s.rn,s.cn)}
 const d='Guía paso a paso para gastar menos tokens en Claude Code, Codex, Cursor o Gemini CLI. Copia, pega y listo.';
 const og=`<meta name="description" content="${d}">
-<link rel="canonical" href="${url}/">
-<meta property="og:type" content="website">
+${url?`<link rel="canonical" href="${url}/">\n<meta property="og:url" content="${url}/">\n`:''}<meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Internet Jedi's">
 <meta property="og:title" content="Caveman + RTK: guía de instalación">
 <meta property="og:description" content="${d}">
-<meta property="og:url" content="${url}/">
-<meta property="og:image" content="${url}/og.jpg">
+<meta property="og:image" content="${img}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">

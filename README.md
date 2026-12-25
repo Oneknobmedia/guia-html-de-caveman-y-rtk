@@ -10,7 +10,7 @@ Es una web estática: `index.html`, `og.jpg` y `assets/`. No necesita compilaci�
 
 **Vercel:** entra en [vercel.com/new](https://vercel.com/new), importa este repositorio, deja las opciones por defecto (Framework Preset: Other) y pulsa Deploy. Cada push a `main` la actualiza.
 
-La vista previa de WhatsApp usa la dirección `https://internet-jedis-caveman-rtk.vercel.app`. Si tu dominio es otro, vuelve a generar la página con `SITE_URL`, como se explica abajo.
+La imagen de la vista previa de WhatsApp se lee de este repositorio, así que funciona en cualquier dominio.
 
 ## Editarla
 
@@ -22,7 +22,7 @@ npm install
 npm run build
 ```
 
-Con otro dominio (Mac o Linux):
+Opcional, si ya tienes un dominio definitivo (Mac o Linux):
 
 ```bash
 SITE_URL=https://tu-dominio.com npm run build
