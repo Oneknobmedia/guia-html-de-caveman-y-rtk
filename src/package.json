@@ -1,0 +1,6 @@
+{
+  "name": "guia-caveman-rtk",
+  "private": true,
+  "scripts": { "build": "node build.js" },
+  "devDependencies": { "js-tiktoken": "1.0.21" }
+}

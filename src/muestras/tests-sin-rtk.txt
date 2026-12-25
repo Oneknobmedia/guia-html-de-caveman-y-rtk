@@ -1,0 +1,60 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: ~/demo
+plugins: anyio-4.15.1
+collecting ... collected 41 items
+
+tests/test_cart.py::test_quantity[0] PASSED                              [  2%]
+tests/test_cart.py::test_quantity[1] PASSED                              [  4%]
+tests/test_cart.py::test_quantity[2] PASSED                              [  7%]
+tests/test_cart.py::test_quantity[3] PASSED                              [  9%]
+tests/test_cart.py::test_quantity[4] PASSED                              [ 12%]
+tests/test_cart.py::test_quantity[5] PASSED                              [ 14%]
+tests/test_cart.py::test_quantity[6] PASSED                              [ 17%]
+tests/test_cart.py::test_quantity[7] PASSED                              [ 19%]
+tests/test_cart.py::test_quantity[8] PASSED                              [ 21%]
+tests/test_cart.py::test_quantity[9] PASSED                              [ 24%]
+tests/test_cart.py::test_quantity[10] PASSED                             [ 26%]
+tests/test_cart.py::test_quantity[11] PASSED                             [ 29%]
+tests/test_cart.py::test_quantity[12] PASSED                             [ 31%]
+tests/test_cart.py::test_quantity[13] PASSED                             [ 34%]
+tests/test_cart.py::test_quantity[14] PASSED                             [ 36%]
+tests/test_cart.py::test_quantity[15] PASSED                             [ 39%]
+tests/test_cart.py::test_quantity[16] PASSED                             [ 41%]
+tests/test_cart.py::test_quantity[17] PASSED                             [ 43%]
+tests/test_cart.py::test_quantity[18] PASSED                             [ 46%]
+tests/test_cart.py::test_quantity[19] PASSED                             [ 48%]
+tests/test_cart.py::test_quantity[20] PASSED                             [ 51%]
+tests/test_cart.py::test_quantity[21] PASSED                             [ 53%]
+tests/test_cart.py::test_quantity[22] PASSED                             [ 56%]
+tests/test_cart.py::test_quantity[23] PASSED                             [ 58%]
+tests/test_cart.py::test_quantity[24] PASSED                             [ 60%]
+tests/test_cart.py::test_quantity[25] PASSED                             [ 63%]
+tests/test_cart.py::test_quantity[26] PASSED                             [ 65%]
+tests/test_cart.py::test_quantity[27] PASSED                             [ 68%]
+tests/test_cart.py::test_quantity[28] PASSED                             [ 70%]
+tests/test_cart.py::test_quantity[29] PASSED                             [ 73%]
+tests/test_cart.py::test_quantity[30] PASSED                             [ 75%]
+tests/test_cart.py::test_quantity[31] PASSED                             [ 78%]
+tests/test_cart.py::test_quantity[32] PASSED                             [ 80%]
+tests/test_cart.py::test_quantity[33] PASSED                             [ 82%]
+tests/test_cart.py::test_quantity[34] PASSED                             [ 85%]
+tests/test_cart.py::test_quantity[35] PASSED                             [ 87%]
+tests/test_cart.py::test_quantity[36] PASSED                             [ 90%]
+tests/test_cart.py::test_quantity[37] PASSED                             [ 92%]
+tests/test_cart.py::test_quantity[38] PASSED                             [ 95%]
+tests/test_cart.py::test_quantity[39] PASSED                             [ 97%]
+tests/test_cart.py::test_discount FAILED                                 [100%]
+
+=================================== FAILURES ===================================
+________________________________ test_discount _________________________________
+
+    def test_discount():
+>       assert total([(100, 2)], discount=0.10) == 180
+E       assert 199.9 == 180
+E        +  where 199.9 = total([(100, 2)], discount=0.1)
+
+tests/test_cart.py:9: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cart.py::test_discount - assert 199.9 == 180
+========================= 1 failed, 40 passed in 0.07s =========================

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caveman + RTK: guía de instalación</title>
+<meta name="claude:search" content="Guía interactiva en español para instalar Caveman y RTK, dos herramientas que reducen los tokens que gasta un agente de código como Claude Code, Codex, Cursor o Gemini CLI. Eliges sistema y agente, sigues los pasos con comandos para copiar y pegar, y marcas tu avance. Estilo Internet Jedi's: fondo negro, sable de luz azul y verde neón. Incluye buscador de comandos, solución de problemas y desinstalación.">
+<meta name="description" content="Guía paso a paso para gastar menos tokens en Claude Code, Codex, Cursor o Gemini CLI. Copia, pega y listo.">
+<link rel="canonical" href="https://internet-jedis-caveman-rtk.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Internet Jedi's">
+<meta property="og:title" content="Caveman + RTK: guía de instalación">
+<meta property="og:description" content="Guía paso a paso para gastar menos tokens en Claude Code, Codex, Cursor o Gemini CLI. Copia, pega y listo.">
+<meta property="og:url" content="https://internet-jedis-caveman-rtk.vercel.app/">
+<meta property="og:image" content="https://internet-jedis-caveman-rtk.vercel.app/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/webp" href="assets/internet-jedis-isotipo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@1,700;1,800&family=Manrope:wght@500;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#070d14;--line:#1b3146;--ink:#fff;--soft:#c4d3e0;--blue:#0583f2;--cyan:#05c7f2;--green:#2ef23b;
+--glow:0 0 6px #fff,0 0 14px var(--cyan),0 0 34px var(--blue);
+--d:'Kanit','Arial Black',sans-serif;--m:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 'Manrope',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,pre{margin:0}
+h1,h2{font-family:var(--d);font-style:italic;font-weight:800;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(2.1rem,4.4vw,3.25rem);text-shadow:0 0 28px #0583f2cc}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}
+h3{font-size:1.2rem;font-weight:800;line-height:1.3}
+p{max-width:66ch}
+a{color:var(--cyan)}
+code{font-family:var(--m);font-size:.86em;background:#0583f22e;color:#d9f1ff;padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,2.5vw)}
+.soft{color:var(--soft)}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+
+/* cabecera */
+.top{border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap;padding-block:10px}
+.top img{width:150px;height:auto;display:block;mix-blend-mode:screen}
+.top nav{display:flex;gap:4px 20px;overflow-x:auto;margin-left:auto}
+.top nav a{flex:none;color:var(--soft);text-decoration:none;font-weight:700;font-size:.95rem;padding:10px 0}
+.top nav a:hover{color:#fff}
+
+/* hero */
+.hero .in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px 48px;align-items:center;padding-block:44px 60px}
+.hero .txt{display:grid;gap:18px}
+.hero .txt b{color:var(--green)}
+.go{justify-self:start;background:var(--green);color:#001a04;font-weight:800;text-decoration:none;border-radius:12px;padding:13px 24px;box-shadow:0 0 26px #2ef23b66}
+.go:hover{background:#6bff74}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tabs button,.pick label{cursor:pointer;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--soft);font-weight:700;font-size:.95rem}
+.tabs button:hover,.pick label:hover{border-color:var(--cyan);color:#fff}
+.tabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#000}
+.duel{--p:.55;--x:calc(22px + (100% - 44px)*var(--p));position:relative;height:430px;border-radius:16px;border:1px solid var(--line);background:#05080c;isolation:isolate}
+.duel .lay{position:absolute;inset:0;overflow:hidden;border-radius:15px;padding:18px 18px 60px}
+.duel pre{font-family:var(--m);white-space:pre-wrap;overflow-wrap:anywhere;overflow:hidden}
+.raw pre{font-size:13px;line-height:1.45;color:#8ba3b9;white-space:normal;word-break:break-all}
+.raw.talk pre{word-break:normal;font:500 17px/1.6 'Manrope',sans-serif;color:#9fb3c6}
+.cut{background:#00170a;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cut pre{font-size:14px;line-height:1.6;color:#c2ffc6}
+.cut.talk pre{font:700 21px/1.5 'Manrope',sans-serif;color:#eafff0}
+.tok{position:absolute;bottom:14px;font-weight:800;font-size:1.05rem;padding:3px 12px;border-radius:8px}
+.cut .tok{left:14px;background:var(--green);color:#001a04;white-space:nowrap}
+.raw .tok{right:14px;background:#22303d;color:#fff}
+.saber{position:absolute;z-index:3;top:-8px;bottom:-34px;left:var(--x);width:0;pointer-events:none}
+.saber i{position:absolute;left:-4px;width:8px;top:0;bottom:62px;border-radius:8px 8px 0 0;background:#fff;box-shadow:var(--glow)}
+.saber u{position:absolute;left:-9px;width:18px;height:64px;bottom:0;border-radius:3px 3px 5px 5px;background:linear-gradient(#4a5563 0 12px,#0b0f14 12px 16px,var(--cyan) 16px 24px,#0b0f14 24px 28px,var(--blue) 28px 40px,#0b0f14 40px 44px,#5a6675 44px)}
+.duel input{position:absolute;inset:0;z-index:4;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.duel input::-webkit-slider-thumb{width:44px;height:430px}
+.duel:has(input:focus-visible){outline:3px solid var(--cyan);outline-offset:4px}
+.cap{margin-top:46px;font-size:.9rem;color:var(--soft)}
+
+.phone{display:none;background:var(--blue);color:#000;font-weight:800;border-radius:12px;padding:12px 16px}
+@media(pointer:coarse) and (max-width:960px){.phone{display:block}}
+
+/* quién hace qué */
+.who{border-block:1px solid var(--line);background:var(--card)}
+.who .in{display:grid;grid-template-columns:1fr 1fr;padding-inline:0}
+.who section{padding:34px max(16px,2.5vw);display:grid;gap:8px;align-content:start}
+.who section+section{border-left:1px solid var(--line)}
+.who h2{font-size:1.7rem}
+
+/* guía */
+.guide{padding-block:72px}
+.guide .in{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px 56px;align-items:start}
+.guide .intro{grid-column:1/-1;display:grid;gap:10px}
+.pick{display:grid;gap:22px;position:sticky;top:20px}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:800;padding:0;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.pick label{display:inline-flex;align-items:center;position:relative}
+.pick input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;width:100%;height:100%}
+.pick label:has(:checked){background:var(--blue);border-color:var(--blue);color:#000}
+.pick label:has(:focus-visible){outline:3px solid var(--cyan);outline-offset:3px}
+.count{font-weight:700;border-top:1px solid var(--line);padding-top:16px}
+.count b{font:italic 800 2rem/1 var(--d);color:var(--green);margin-right:6px}
+.link{background:none;border:0;color:var(--cyan);text-decoration:underline;cursor:pointer;padding:10px 0;font-weight:700;font-size:.95rem}
+.steps{list-style:none;padding:0;position:relative;display:grid;gap:40px}
+.rail{position:absolute;left:18px;top:8px;bottom:8px;width:8px;border-radius:8px;background:#0f1a25}
+.rail i{display:block;width:100%;height:0;border-radius:8px;background:#fff;box-shadow:var(--glow);transition:height .5s ease}
+.steps.full .rail i{box-shadow:0 0 6px #fff,0 0 14px var(--green),0 0 34px var(--green)}
+.step{position:relative;padding-left:66px;display:grid;gap:12px}
+.step>button.ck{position:absolute;left:0;top:-7px;width:44px;height:44px;border-radius:50%;border:2px solid var(--blue);background:#000;color:#fff;font:italic 800 1.15rem/1 var(--d);cursor:pointer;z-index:1}
+.step>button.ck:hover{border-color:#fff}
+.step.ok>button.ck{background:var(--green);border-color:var(--green);color:#001a04}
+.step.ok h3{color:var(--green)}
+.cmd{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#04080c}
+.cmd header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 6px 6px 14px;background:#0a1622;font-size:.9rem;font-weight:700}
+.cmd header span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:9px;background:var(--blue)}
+.cmd.ag header span::before{background:var(--green)}
+.cmd pre{padding:14px 16px;font:400 .9rem/1.7 var(--m);color:#dff3ff;white-space:pre-wrap;overflow-wrap:anywhere}
+.cmd.ag pre{color:#c9ffcd}
+.copy{flex:none;min-height:44px;min-width:92px;padding:6px 16px;border:0;border-radius:8px;background:var(--cyan);color:#00131a;font-weight:800;font-size:.95rem;cursor:pointer}
+.copy:hover{background:#7fe6ff}
+.copy.y{background:var(--green)}
+.warn{background:#1f1700;color:#ffe9a8;border-radius:10px;padding:12px 16px;font-size:.97rem}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card)}
+summary{cursor:pointer;padding:13px 16px;font-weight:700;min-height:44px}
+summary:hover{color:var(--cyan)}
+details>div{padding:2px 16px 18px;display:grid;gap:12px}
+details ol,details ul{padding-left:22px;display:grid;gap:6px}
+.all{grid-column:2;display:grid;gap:14px;padding-top:12px}
+.all .more{display:grid;gap:10px;margin-top:18px}
+
+/* campos de color */
+.field{padding-block:64px;color:#000}
+.field .in{display:grid;gap:20px}
+.field p{font-weight:700}
+.g{background:var(--green)}.b{background:var(--blue)}
+.field .cmd{color:#fff;border-color:#000}
+.field :focus-visible{outline-color:#000}
+.field code{background:#0002;color:#000;font-weight:700}
+.field .cmd code{color:inherit}
+.g .cmd pre{max-height:380px;overflow:auto}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:3px solid #000;padding-top:22px}
+.rules div{display:grid;gap:6px;align-content:start}
+.rules h3{font:italic 800 1.4rem/1.15 var(--d)}
+
+/* comandos */
+.band{padding-block:72px}
+.band>.in{display:grid;gap:22px}
+.find{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.find input{flex:1 1 260px;min-height:48px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:#fff;font-size:16px}
+.find .tabs{margin:0}
+.list{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) auto;gap:6px 24px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.row pre{font:700 .95rem/1.5 var(--m);color:#9fe2ff;white-space:pre-wrap;overflow-wrap:anywhere}
+.row.ag pre{color:#8dff95}
+.row .copy{background:#12273a;color:#fff}
+.row .copy:hover{background:var(--blue);color:#000}
+.row .copy.y{background:var(--green);color:#001a04}
+
+/* números */
+.num{background:var(--card);border-block:1px solid var(--line)}
+.num .in{grid-template-columns:1fr 1fr;gap:28px 56px}
+.num h2,.num .full{grid-column:1/-1}
+.bars{display:grid;gap:14px;align-content:start}
+.bar{display:grid;gap:4px}
+.bar div{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.bar i{display:block;height:20px;border-radius:0 10px 10px 0;background:#33475a}
+.bar.a i{background:#fff;box-shadow:0 0 10px var(--cyan),0 0 22px var(--blue)}
+.bar.v i{background:#eafff0;box-shadow:0 0 10px var(--green),0 0 22px var(--green)}
+.faq{display:grid;gap:10px}
+footer{border-top:1px solid var(--line);padding-block:32px;color:var(--soft);font-size:.92rem}
+footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+footer img{height:20px;display:block}
+
+@media(max-width:960px){
+ .hero .in,.guide .in{grid-template-columns:minmax(0,1fr)}
+ .hero .in{padding-block:30px 44px}
+ .pick{position:static}.all{grid-column:1}
+ .rules{grid-template-columns:1fr;gap:22px}
+ .top nav{margin-left:0;width:100%}
+}
+@media(max-width:640px){
+ body{font-size:16px}
+ .duel{height:390px}.tok{font-size:.88rem;padding:3px 9px}.cut .tok{left:10px}.raw .tok{right:10px}
+ .who .in,.num .in{grid-template-columns:minmax(0,1fr)}
+ .who section+section{border-left:0;border-top:1px solid var(--line)}
+ .step{padding-left:56px}
+ .row{grid-template-columns:minmax(0,1fr) auto}.row p{grid-column:1/-1;grid-row:2;font-size:.95rem;color:var(--soft)}
+ .guide,.band{padding-block:52px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rail i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+ <img src="assets/internet-jedis-logo.webp" alt="Internet Jedi's" width="900" height="358">
+ <nav aria-label="Secciones"><a href="#instalar">Instalar</a><a href="#prompt">Prompt</a><a href="#comandos">Comandos</a><a href="#juntos">Usarlos juntos</a><a href="#problemas">Problemas</a><a href="#desinstalar">Desinstalar</a></nav>
+</div></header>
+
+<main>
+<div class="hero"><div class="in">
+ <div class="txt">
+  <h1>Caveman + RTK: tu agente lee menos y habla menos</h1>
+  <p>Dos herramientas gratuitas para gastar menos tokens en Claude Code, Codex, Cursor o Gemini CLI. <b>RTK</b> recorta lo que el agente lee de la terminal. <b>Caveman</b> recorta lo que te responde.</p>
+  <p class="soft">Elige tu sistema, copia, pega y marca cada paso.</p>
+  <p class="phone">¿Estás en el celular? Abre este mismo link en tu computador: ahí se pegan los comandos.</p>
+  <a class="go" href="#instalar">Empezar la instalación</a>
+ </div>
+ <div>
+  <div class="tabs" id="duelTabs" role="group" aria-label="Ejemplo"></div>
+  <div class="duel" id="duel">
+   <div class="lay raw"><pre id="rawT"></pre><span class="tok" id="rawN"></span></div>
+   <div class="lay cut"><pre id="cutT"></pre><span class="tok" id="cutN"></span></div>
+   <div class="saber" aria-hidden="true"><i></i><u></u></div>
+   <input type="range" id="duelR" min="0" max="100" value="55" aria-label="Mueve el sable para comparar con y sin la herramienta">
+  </div>
+  <p class="cap" id="duelC"></p>
+ </div>
+</div></div>
+
+<div class="who"><div class="in">
+ <section><h2>RTK recorta lo que lee</h2><p class="soft">Cuando el agente ejecuta <code>git status</code>, un hook lo cambia por <code>rtk git status</code> y le entrega solo lo útil. Tú no cambias nada en tu forma de trabajar.</p></section>
+ <section><h2>Caveman recorta lo que dice</h2><p class="soft">Le da al agente una voz corta: la respuesta primero, sin saludos ni resúmenes. El código, los comandos, las rutas y los errores quedan intactos.</p></section>
+</div></div>
+
+<div class="guide" id="instalar"><div class="in">
+ <div class="intro"><h2>Instala paso a paso</h2><p class="soft">Los comandos cambian según lo que elijas. Tu avance queda guardado en este navegador.</p></div>
+ <div class="pick" id="pick"></div>
+ <ol class="steps" id="steps"></ol>
+ <div class="all">
+  <h3>¿Ya sabes usar la terminal? Todo en un bloque</h3>
+  <div id="allBox"></div>
+  <div class="more">
+   <details><summary>Caveman en la app de Claude: web, escritorio y móvil</summary><div>
+    <p>Aquí no hay terminal. Se añade una vez a tu cuenta y te sigue en todos lados. RTK no aplica: necesita una terminal.</p>
+    <ol><li>En claude.ai o en la app de escritorio, abre <b>Customize &gt; Plugins</b>.</li><li>Elige <b>Add &gt; Add marketplace</b> y pega el nombre de abajo.</li><li>Añade <b>Caveman</b> desde ese marketplace.</li><li>Activa <b>Settings &gt; Capabilities &gt; Code execution and file creation</b>.</li><li>En cada chat, escribe <code>/caveman</code> para encenderlo.</li></ol>
+    <div data-cmd="JuliusBrussee/caveman" data-w="En «Add marketplace»"></div>
+    <p class="soft">Pasos de la guía oficial de Caveman, que avisa que aún no los ha probado de principio a fin.</p>
+   </div></details>
+   <details><summary>Caveman completo: el CLI con proxy</summary><div>
+    <p>Además de la voz, comprime todo lo que lee el agente. Es más potente y también más invasivo. Necesita Node.js 22.13 o superior.</p>
+    <div data-cmd="npx @caveman-ai/cli@latest" data-w="En tu terminal"></div>
+    <p>Antes de elegirlo, ten en cuenta:</p>
+    <ul><li>Hace pasar el tráfico de Claude Code por un proxy en tu máquina. Con eso activo, <b>Remote Control</b> deja de funcionar.</li><li>Ya comprime la salida de comandos, así que RTK encima sería repetir el trabajo. Elige uno.</li><li>Envía estadísticas de uso por defecto (no tus prompts ni tu código). Se apagan así:</li></ul>
+    <div data-cmd="caveman telemetry off" data-w="En tu terminal"></div>
+   </div></details>
+  </div>
+ </div>
+</div></div>
+
+<div class="field g" id="prompt"><div class="in">
+ <h2>O que lo instale tu agente</h2>
+ <p>Pega este prompt en Claude Code. Está en inglés para que los términos técnicos queden exactos, pero te responderá en español. Te pedirá permiso antes de cada cambio.</p>
+ <div id="promptBox"></div>
+</div></div>
+
+<div class="band" id="comandos"><div class="in">
+ <h2>Comandos para el día a día</h2>
+ <div class="find"><input id="q" type="search" placeholder="Busca: ahorro, commit, apagar…" aria-label="Buscar comandos"><div class="tabs" id="cmdTabs" role="group" aria-label="Filtrar por herramienta"></div></div>
+ <div class="list" id="list"></div>
+ <p class="soft">En verde, los que escribes dentro del agente. En celeste, los de la terminal. En Codex, cambia <code>/caveman</code> por <code>$caveman</code>.</p>
+</div></div>
+
+<div class="field b" id="juntos"><div class="in">
+ <h2>Cómo usarlos juntos sin que choquen</h2>
+ <div class="rules">
+  <div><h3>Caveman, solo la voz</h3><p>Usa el plugin de esta guía, no el CLI completo. Así Caveman trabaja en las respuestas y RTK en la salida de comandos.</p></div>
+  <div><h3>RTK, solo el hook</h3><p>Si <code>rtk init</code> te ofrece el proxy o «daemon», responde que no. Con cualquiera de los dos proxys pierdes Remote Control.</p></div>
+  <div><h3>Nunca dos proxys</h3><p>El CLI de Caveman y el proxy de RTK escriben la misma variable, <code>ANTHROPIC_BASE_URL</code>. Solo uno puede tenerla.</p></div>
+ </div>
+ <p>Ningún proyecto documenta esta combinación: es nuestra recomendación tras leer cómo funciona cada uno. En nuestra prueba con Claude Code, el plugin y el hook convivieron en el mismo <code>settings.json</code>.</p>
+</div></div>
+
+<div class="band num"><div class="in">
+ <h2>Lo que de verdad ahorras</h2>
+ <div class="bars"><h3>RTK: tokens de una corrida de 41 tests</h3><div id="b1" class="bars"></div><p class="soft">Prueba propia con rtk 1.4.0. RTK habla de hasta 90 % menos salida de comandos. Eso no es 90 % menos factura: la salida es solo una parte de lo que pagas.</p></div>
+ <div class="bars"><h3>Caveman: tokens de salida en 10 preguntas</h3><div id="b2" class="bars"></div><p class="soft">Prueba publicada por Caveman. Frente a pedir «sé conciso», <code>/caveman</code> baja 3 % más y <code>/ultracave</code> 35 % más (mediana). El salto grande está en ultracave.</p></div>
+ <p class="full">JetBrains lo probó en 86 tareas reales de código: 8,5 % menos tokens de salida y sin pérdida medible de calidad.</p>
+</div></div>
+
+<div class="band" id="problemas"><div class="in"><h2>Si algo falla</h2><div class="faq" id="faq"></div></div></div>
+
+<div class="band num" id="desinstalar"><div class="in" style="grid-template-columns:minmax(0,1fr)">
+ <h2>Desinstalar sin dejar rastro</h2>
+ <p class="soft" id="unT"></p>
+ <div id="unBox" class="faq"></div>
+</div></div>
+</main>
+
+<footer><div class="in">
+ <p>Revisado el 25 de diciembre de 2026 con Caveman 5.1.0 y RTK 1.4.0. Fuentes: <a href="https://github.com/JuliusBrussee/caveman">repo de Caveman</a>, <a href="https://github.com/rtk-ai/rtk">repo de RTK</a> y <a href="https://www.rtk-ai.app/docs/">documentación de RTK</a>.</p>
+ <img src="assets/one-knob-white.svg" alt="ONE KNOB">
+</div></footer>
+
+<script>
+{
+const S=[{"name":"Tests","tool":"RTK","raw":"============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3\nrootdir: ~/demo\nplugins: anyio-4.15.1\ncollecting ... collected 41 items\n\ntests/test_cart.py::test_quantity[0] PASSED                              [  2%]\ntests/test_cart.py::test_quantity[1] PASSED                              [  4%]\ntests/test_cart.py::test_quantity[2] PASSED                              [  7%]\ntests/test_cart.py::test_quantity[3] PASSED                              [  9%]\ntests/test_cart.py::test_quantity[4] PASSED                              [ 12%]\ntests/test_cart.py::test_quantity[5] PASSED                              [ 14%]\ntests/test_cart.py::test_quantity[6] PASSED                              [ 17%]\ntests/test_cart.py::test_quantity[7] PASSED                              [ 19%]\ntests/test_cart.py::test_quantity[8] PASSED                              [ 21%]\ntests/test_cart.py::test_quantity[9] PASSED                              [ 24%]\ntests/test_cart.py::test_quantity[10] PASSED                             [ 26%]\ntests/test_cart.py::test_quantity[11] PASSED                             [ 29%]\ntests/test_cart.py::test_quantity[12] PASSED                             [ 31%]\ntests/test_cart.py::test_quantity[13] PASSED                             [ 34%]\ntests/test_cart.py::test_quantity[14] PASSED                             [ 36%]\ntests/test_cart.py::test_quantity[15] PASSED                             [ 39%]\ntests/test_cart.py::test_quantity[16] PASSED                             [ 41%]\ntests/test_cart.py::test_quantity[17] PASSED                             [ 43%]\ntests/test_cart.py::test_quantity[18] PASSED                             [ 46%]\ntests/test_cart.py::test_quantity[19] PASSED                             [ 48%]\ntests/test_cart.py::test_quantity[20] PASSED                             [ 51%]\ntests/test_cart.py::test_quantity[21] PASSED                             [ 53%]\ntests/test_cart.py::test_quantity[22] PASSED                             [ 56%]\ntests/test_cart.py::test_quantity[23] PASSED                             [ 58%]\ntests/test_cart.py::test_quantity[24] PASSED                             [ 60%]\ntests/test_cart.py::test_quantity[25] PASSED                             [ 63%]\ntests/test_cart.py::test_quantity[26] PASSED                             [ 65%]\ntests/test_cart.py::test_quantity[27] PASSED                             [ 68%]\ntests/test_cart.py::test_quantity[28] PASSED                             [ 70%]\ntests/test_cart.py::test_quantity[29] PASSED                             [ 73%]\ntests/test_cart.py::test_quantity[30] PASSED                             [ 75%]\ntests/test_cart.py::test_quantity[31] PASSED                             [ 78%]\ntests/test_cart.py::test_quantity[32] PASSED                             [ 80%]\ntests/test_cart.py::test_quantity[33] PASSED                             [ 82%]\ntests/test_cart.py::test_quantity[34] PASSED                             [ 85%]\ntests/test_cart.py::test_quantity[35] PASSED                             [ 87%]\ntests/test_cart.py::test_quantity[36] PASSED                             [ 90%]\ntests/test_cart.py::test_quantity[37] PASSED                             [ 92%]\ntests/test_cart.py::test_quantity[38] PASSED                             [ 95%]\ntests/test_cart.py::test_quantity[39] PASSED                             [ 97%]\ntests/test_cart.py::test_discount FAILED                                 [100%]\n\n=================================== FAILURES ===================================\n________________________________ test_discount _________________________________\n\n    def test_discount():\n>       assert total([(100, 2)], discount=0.10) == 180\nE       assert 199.9 == 180\nE        +  where 199.9 = total([(100, 2)], discount=0.1)\n\ntests/test_cart.py:9: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_cart.py::test_discount - assert 199.9 == 180\n========================= 1 failed, 40 passed in 0.07s =========================","cut":"Pytest: 40 passed, 1 failed in 0.05s\n\nFailures:\n1. [FAIL] test_discount\n     tests/test_cart.py:9: in test_discount\n     E   assert 199.9 == 180\n     E    +  where 199.9 = total([(100, 2)], discount=0.1)\n[full output: rtk recall 7f510684e7a9c4c9]","note":"Salida real de 41 tests de Python con rtk 1.4.0.","rn":930,"cn":96},{"name":"git status","tool":"RTK","raw":"On branch main\nChanges not staged for commit:\n  (use \"git add \u003cfile>...\" to update what will be committed)\n  (use \"git restore \u003cfile>...\" to discard changes in working directory)\n\tmodified:   cart.py\n\nUntracked files:\n  (use \"git add \u003cfile>...\" to include in what will be committed)\n\tnotes.md\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")","cut":"* main\n M cart.py\n?? notes.md","note":"Salida real con rtk 1.4.0.","rn":96,"cn":10},{"name":"Caveman","tool":"/caveman","talk":1,"raw":"¡Buena pregunta! La razón por la que tu componente de React se está renderizando de nuevo es, probablemente, que estás creando una nueva referencia de objeto en cada ciclo de renderizado. Cuando pasas un objeto en línea como prop, la comparación superficial de React lo ve como un objeto diferente cada vez, y eso provoca un nuevo renderizado. Te recomendaría usar useMemo para memorizar el objeto.","cut":"Cada render crea un objeto nuevo y React vuelve a renderizar. Envuelve la prop en `useMemo`.","note":"Ejemplo ilustrativo, adaptado del repositorio de Caveman.","rn":83,"cn":22},{"name":"Ultracave","tool":"/ultracave","talk":1,"cut":"Prop inline, ref nueva, re-render. `useMemo`.","note":"Ejemplo ilustrativo, adaptado del repositorio de Caveman.","raw":"¡Buena pregunta! La razón por la que tu componente de React se está renderizando de nuevo es, probablemente, que estás creando una nueva referencia de objeto en cada ciclo de renderizado. Cuando pasas un objeto en línea como prop, la comparación superficial de React lo ve como un objeto diferente cada vez, y eso provoca un nuevo renderizado. Te recomendaría usar useMemo para memorizar el objeto.","rn":83,"cn":13}];
+const $=i=>document.getElementById(i), esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='ij-caveman-rtk';
+let st={os:/Win/i.test(navigator.userAgent)?'win':/Mac|iPhone|iPad/i.test(navigator.userAgent)?'mac':'linux',ag:'claude',what:'both',done:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st={...st,...s}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.');
+
+const cmd=(t,w,ag)=>`<div class="cmd${ag?' ag':''}"><header><span>${w}</span><button class="copy" type="button">Copiar</button></header><pre>${esc(t)}</pre></div>`;
+const AG={claude:'Claude Code',codex:'Codex',cursor:'Cursor',gemini:'Gemini CLI'}, OS={mac:'Mac',win:'Windows',linux:'Linux / WSL'};
+const NPX='npx --allow-git=root -y github:JuliusBrussee/caveman#v5.1.0 -- ';
+const CV={claude:'claude plugin marketplace add JuliusBrussee/caveman\nclaude plugin install caveman@caveman',codex:NPX+'--only codex',cursor:NPX+'--only cursor',gemini:'gemini extensions install https://github.com/JuliusBrussee/caveman'};
+const CURL='curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh';
+const PATHS={mac:`echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc\nsource ~/.zshrc`,linux:`echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc\nsource ~/.bashrc`};
+const RK={mac:'brew install rtk',win:'winget install rtk-ai.rtk',linux:CURL+'\n'+PATHS.linux};
+const FLAG={claude:'--agent claude',codex:'--codex',cursor:'--agent cursor',gemini:'--gemini'};
+const WINPATH="$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')";
+const T=()=>st.os==='win'?'En PowerShell':'En tu terminal';
+const IN=()=>'Dentro de '+AG[st.ag];
+
+function steps(){
+ const {os,ag,what}=st, c=what!=='rtk', r=what!=='cave', t=T(), out=[];
+ out.push({id:'open-'+os,h:'Abre la terminal',b:`<p>${{mac:'Pulsa <b>Cmd + Espacio</b>, escribe <b>Terminal</b> y pulsa Enter.',win:'Pulsa la tecla de Windows, escribe <b>PowerShell</b> y pulsa Enter.',linux:'Abre tu terminal. En WSL, abre la app de tu distribución, por ejemplo <b>Ubuntu</b>.'}[os]}</p><p class="soft">Ojo con el punto de color: <b>azul</b> se pega en la terminal y <b>verde</b> dentro del agente.</p>`});
+ const chk=[]; if(ag!=='cursor')chk.push(ag+' --version'); if(c)chk.push('node --version','git --version');
+ if(chk.length){
+  const miss={mac:[['Node.js','brew install node'],['Git','xcode-select --install']],win:[['Node.js','winget install OpenJS.NodeJS.LTS'],['Git','winget install Git.Git']],linux:[['Git (Ubuntu o Debian)','sudo apt install git']]}[os];
+  out.push({id:'check-'+os+ag+(c?1:0),h:'Comprueba lo que ya tienes',b:cmd(chk.join('\n'),t)+`<p>Cada línea debe responder con un número de versión.${c?' Node.js tiene que ser 18 o superior.':''}</p>`+(c?`<details><summary>Me falta alguno</summary><div>${miss.map(m=>cmd(m[1],m[0])).join('')}${os==='linux'?'<p>Para Node.js, sigue las instrucciones de <a href="https://nodejs.org">nodejs.org</a>: la versión de apt puede ser antigua.</p>':''}<p>Después cierra la terminal, ábrela de nuevo y repite la comprobación.</p></div></details>`:'')});
+ }
+ if(c)out.push({id:'cv-'+ag,h:'Instala Caveman',b:cmd(CV[ag],t)+{
+  claude:'<p>Pega las dos líneas. La primera añade el repositorio y la segunda instala el plugin. Si ya tienes Caveman en tu cuenta de Claude, sáltate este paso para no cargarlo dos veces.</p><p class="soft">Puede salir una nota sobre paquetes no instalados por usar yarn o pnpm. En nuestra prueba el plugin quedó activado igual.</p>',
+  codex:'<p>Instala las skills y un hook que enciende Caveman en cada sesión nueva.</p>',
+  cursor:'<p>Añade las skills y un hook de sesión para el editor de Cursor.</p>',
+  gemini:'<p>Si Gemini te pide confirmar la extensión, revísala y acepta.</p>'}[ag]});
+ if(r){
+  out.push({id:'rtk-'+os,h:'Instala RTK',b:cmd(RK[os],t)+{
+   mac:`<details><summary>No tengo Homebrew (brew: command not found)</summary><div>${cmd(CURL+'\n'+PATHS.mac,t)}</div></details>`,
+   win:'<p>Al terminar, <b>cierra PowerShell y ábrelo otra vez</b>. Si no, Windows todavía no encuentra <code>rtk</code>.</p>',
+   linux:'<p>La primera línea descarga e instala RTK, y comprueba su suma SHA-256. Las otras dos hacen que la terminal lo encuentre.</p>'}[os]});
+  out.push({id:'ver-'+os,h:'Confirma que es el RTK correcto',b:cmd('rtk --version\nrtk gain',t)+'<p>La primera vez, <code>rtk gain</code> dice <code>No tracking data yet</code>. Es lo normal.</p><p class="warn">Existe otro programa llamado rtk (Rust Type Kit). Si <code>rtk gain</code> da error, instalaste ese. No uses <code>cargo install rtk</code>.</p>'});
+  out.push({id:'init-'+ag,h:'Conecta RTK con '+AG[ag],b:cmd('rtk init -g '+FLAG[ag],t)+{
+   claude:'<p>Te pregunta si puede modificar <code>settings.json</code>: responde que <b>sí</b>. Si pregunta por la telemetría, tú decides; viene apagada. Si ofrece el proxy, responde que <b>no</b>.</p>',
+   codex:'<p>Añade el hook y las instrucciones de RTK a tu configuración de Codex.</p>',
+   cursor:'<p>Añade el hook a Cursor, que lo recarga solo.</p>',
+   gemini:'<p>Te pregunta si puede modificar <code>settings.json</code>. Escribe <b>y</b> y pulsa Enter: si solo pulsas Enter, no lo instala.</p>'}[ag]+`<details><summary>Quiero ver los cambios antes de aplicarlos</summary><div>${cmd('rtk init -g '+FLAG[ag]+' --dry-run',t)}</div></details>`});
+ }
+ const v=(c?{claude:'/caveman status',codex:'$caveman',cursor:'/caveman status',gemini:'/caveman'}[ag]:'');
+ out.push({id:'test-'+ag+what,h:`Reinicia ${AG[ag]} y pruébalo`,b:'<p>Ciérralo del todo y ábrelo de nuevo: los hooks se cargan al iniciar.'+(ag==='codex'?' En Codex, escribe <code>/hooks</code> y confía en los hooks nuevos.':'')+'</p>'
+  +(v?cmd(v,IN(),1):'')+(r?cmd('Ejecuta git status y dime qué cambió.',IN()+', en un proyecto con git',1)+cmd('rtk gain',t)+'<p>Si <code>rtk gain</code> ya cuenta al menos un comando, RTK está trabajando.</p>':'')+(c?'<p>Con Caveman encendido, las respuestas llegan sin saludo ni resumen.</p>':'')});
+ return out;
+}
+
+$('pick').innerHTML=[['os','Tu sistema',OS],['ag','Tu agente',AG],['what','Qué instalar',{both:'Los dos',cave:'Solo Caveman',rtk:'Solo RTK'}]].map(([k,l,o])=>`<fieldset><legend>${l}</legend><div class="opts">${Object.entries(o).map(([v,n])=>`<label><input type="radio" name="${k}" id="${k}-${v}" value="${v}"${st[k]===v?' checked':''}>${n}</label>`).join('')}</div></fieldset>`).join('')+'<div><p class="count" id="count" aria-live="polite"></p><button class="link" id="reset" type="button">Reiniciar avance</button></div>';
+
+function blade(){
+ const ol=$('steps'), li=[...ol.querySelectorAll('.step')], n=li.findIndex(x=>!x.classList.contains('ok')), rail=ol.querySelector('.rail');
+ if(!rail)return;
+ ol.classList.toggle('full',n<0);
+ rail.firstChild.style.height=(n<0?rail.offsetHeight:n?li[n].offsetTop:0)+'px';
+}
+function marks(){
+ const all=[...$('steps').querySelectorAll('.step')];
+ all.forEach((x,i)=>{const ok=!!st.done[x.dataset.id],b=x.querySelector('.ck');x.classList.toggle('ok',ok);b.textContent=ok?'✓':i+1;b.setAttribute('aria-pressed',ok)});
+ const d=all.filter(x=>x.classList.contains('ok')).length;
+ $('count').innerHTML=`<b>${d}/${all.length}</b>${d===all.length?'Listo. Que los tokens te acompañen.':'pasos listos'}`;
+ blade();
+}
+function render(){
+ const s=steps(), c=st.what!=='rtk', r=st.what!=='cave', {os,ag}=st;
+ $('steps').innerHTML='<li class="rail" aria-hidden="true"><i></i></li>'+s.map((x,i)=>`<li class="step" data-id="${x.id}"><button class="ck" type="button" aria-label="Marcar listo: ${x.h}">${i+1}</button><h3>${x.h}</h3>${x.b}</li>`).join('');
+ const a=[]; if(c)a.push(CV[ag]); if(r)a.push(RK[os],...(os==='win'?[WINPATH]:[]),'rtk init -g '+FLAG[ag]);
+ $('allBox').innerHTML=cmd(a.join('\n'),`${T()}, para ${AG[ag]}`)+(r&&(ag==='claude'||ag==='gemini')?'<p class="soft" style="margin-top:12px">La última línea espera tu confirmación. Después, reinicia '+AG[ag]+'.</p>':'<p class="soft" style="margin-top:12px">Después, reinicia '+AG[ag]+'.</p>');
+ const un=[];
+ if(c)un.push(cmd({claude:'claude plugin uninstall caveman@caveman\nclaude plugin marketplace remove caveman',gemini:'gemini extensions uninstall caveman'}[ag]||NPX+'--uninstall','Quitar Caveman')+(ag==='codex'||ag==='cursor'?'<p class="warn">Este comando quita Caveman de todos tus agentes, no solo de '+AG[ag]+'.</p>':''));
+ if(r)un.push(cmd('rtk init -g '+FLAG[ag]+' --uninstall','Quitar RTK de '+AG[ag]),cmd({mac:'brew uninstall rtk',win:'winget uninstall rtk-ai.rtk',linux:'rm ~/.local/bin/rtk'}[os],'Borrar el programa RTK')+(os==='mac'?'<p class="soft" style="margin-top:12px">Si lo instalaste sin Homebrew, usa <code>rm ~/.local/bin/rtk</code>.</p>':''));
+ $('unBox').innerHTML=un.map(x=>`<div>${x}</div>`).join('');
+ $('unT').textContent=`Comandos para ${AG[ag]} en ${OS[os]}, según lo que elegiste arriba.`+(r?' Primero desconecta RTK del agente y después borra el programa: al revés, el hook queda apuntando a algo que ya no existe.':'');
+ marks();
+}
+$('pick').addEventListener('change',e=>{if(e.target.name){st[e.target.name]=e.target.value;save();render()}});
+$('reset').addEventListener('click',()=>{st.done={};save();marks()});
+$('steps').addEventListener('click',e=>{const b=e.target.closest('.ck');if(b){const i=b.closest('.step').dataset.id;st.done[i]=!st.done[i];save();marks()}});
+$('steps').addEventListener('toggle',blade,true);
+const ro=new ResizeObserver(blade);ro.observe($('steps'));
+
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('.copy');if(!b)return;
+ const p=b.closest('.cmd,.row').querySelector('pre');let ok=true;
+ try{await navigator.clipboard.writeText(p.textContent)}catch{const g=getSelection(),r=document.createRange();r.selectNodeContents(p);g.removeAllRanges();g.addRange(r);try{ok=document.execCommand('copy')}catch{ok=false}}
+ b.textContent=ok?'Copiado':'Usa Ctrl+C';b.classList.toggle('y',ok);clearTimeout(b.t);b.t=setTimeout(()=>{b.textContent='Copiar';b.classList.remove('y')},1600);
+});
+document.querySelectorAll('[data-cmd]').forEach(x=>x.outerHTML=cmd(x.dataset.cmd,x.dataset.w));
+
+/* comparador */
+let cur=0;
+const showDuel=()=>{const s=S[cur];$('rawT').textContent=s.raw;$('cutT').textContent=s.cut;$('rawN').textContent=`Sin: ${fmt(s.rn)} tokens`;$('cutN').textContent=`Con: ${fmt(s.cn)} tokens`;
+ $('duelC').textContent=`Arrastra el sable: a la izquierda, con ${s.tool}; a la derecha, sin. ${s.note}`;
+ document.querySelectorAll('.lay').forEach(l=>l.classList.toggle('talk',!!s.talk));
+ $('duelTabs').innerHTML=S.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cur}">${x.name}</button>`).join('')};
+$('duelTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;showDuel();$('duelTabs').children[cur].focus()}});
+$('duelR').addEventListener('input',e=>$('duel').style.setProperty('--p',e.target.value/100));
+if(innerWidth<640){$('duelR').value=58;$('duel').style.setProperty('--p',.58)}
+showDuel();
+
+/* comandos: [herramienta, dentro del agente, comando, qué hace] */
+const C=[
+['cave',1,'/caveman','Enciende el modo normal: directo y sin relleno.'],
+['cave',1,'/ultracave','Modo extremo: frases mínimas. El que más ahorra.'],
+['cave',1,'/megacave','Responde en chino clásico. Curioso, pero no lo entenderás.'],
+['cave',1,'/caveman status','Dice qué modo está activo, sin cambiarlo.'],
+['cave',1,'stop caveman','Apaga Caveman y vuelve a la forma de hablar normal.'],
+['cave',1,'/caveman-commit','Escribe un mensaje de commit de una línea.'],
+['cave',1,'/caveman-review','Revisa código: un hallazgo por línea.'],
+['cave',1,'/caveman-compress CLAUDE.md','Acorta tu archivo de memoria y guarda una copia del original. Envía el archivo a tu proveedor de IA.'],
+['cave',1,'/caveman-stats','Muestra los tokens usados en esta sesión de Claude Code.'],
+['cave',1,'/caveman-help','Tarjeta con todos los modos y comandos.'],
+['cave',0,'claude plugin update caveman@caveman','Actualiza Caveman en Claude Code. Reinicia después.'],
+['rtk',0,'rtk gain','Panel de ahorro: cuántos tokens te has evitado.'],
+['rtk',0,'rtk gain --graph','El ahorro de los últimos 30 días en un gráfico.'],
+['rtk',0,'rtk gain --daily','El ahorro día por día.'],
+['rtk',0,'rtk gain --history','Los últimos comandos que pasaron por RTK.'],
+['rtk',0,'rtk discover','Busca comandos donde aún podrías ahorrar.'],
+['rtk',0,'rtk session','Cuánto se usó RTK en tus sesiones recientes.'],
+['rtk',0,'rtk init --show','Comprueba si el hook está bien instalado.'],
+['rtk',0,'rtk bypass git log --oneline -20','Ejecuta un comando sin filtrar y muestra la salida completa.'],
+['rtk',0,'rtk git status','Prueba el filtro a mano, sin el agente.'],
+['rtk',0,'rtk config','Muestra tu configuración actual.'],
+['rtk',0,'rtk telemetry disable','Apaga la telemetría, si la habías aceptado.'],
+['rtk',0,'brew upgrade rtk','Actualiza RTK en Mac con Homebrew.'],
+['rtk',0,'winget upgrade rtk-ai.rtk','Actualiza RTK en Windows.']];
+let tool='all';const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const list=()=>{const q=norm($('q').value.trim()),r=C.filter(c=>(tool==='all'||c[0]===tool)&&norm(c[2]+' '+c[3]).includes(q));
+ $('list').innerHTML=r.map(c=>`<div class="row${c[1]?' ag':''}"><pre>${esc(c[2])}</pre><p>${c[3]}</p><button class="copy" type="button" aria-label="Copiar ${esc(c[2])}">Copiar</button></div>`).join('')||'<p style="padding:20px 0">Ningún comando coincide. Prueba con otra palabra.</p>';
+ $('cmdTabs').innerHTML=[['all','Todos'],['cave','Caveman'],['rtk','RTK']].map(([v,n])=>`<button type="button" data-v="${v}" aria-pressed="${v===tool}">${n}</button>`).join('')};
+$('q').addEventListener('input',list);
+$('cmdTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tool=b.dataset.v;list();$('cmdTabs').querySelector(`[data-v=${tool}]`).focus()}});
+list();
+
+const bars=(id,a)=>{const m=Math.max(...a.map(x=>x[1]));$(id).innerHTML=a.map(([l,n,k])=>`<div class="bar ${k||''}"><div><span>${l}</span><span>${fmt(n)}</span></div><i style="width:${n/m*100}%"></i></div>`).join('')};
+bars('b1',[['Sin RTK',S[0].rn],['Con RTK',S[0].cn,'v']]);
+bars('b2',[['Sin instrucción',6983],['«Answer concisely.»',4334],['/caveman',4119,'a'],['/ultracave',2693,'v']]);
+
+$('promptBox').innerHTML=cmd(`Install two token-saving tools on this machine for Claude Code: Caveman (plugin only) and RTK (command hook only). Talk to me in Spanish, in plain words, and ask for my OK before each change.
+
+1. Detect my OS and shell. Run: claude --version, node --version, git --version. Node must be 18 or newer. If something is missing, tell me the official install command and wait.
+2. Check what is already installed: claude plugin list, and rtk --version followed by rtk gain. If rtk --version works but rtk gain fails, I have a different project with the same name (Rust Type Kit). Stop and tell me.
+3. Caveman, if it is not already in the plugin list:
+   claude plugin marketplace add JuliusBrussee/caveman
+   claude plugin install caveman@caveman
+   Do NOT run "npx @caveman-ai/cli". I do not want its proxy.
+4. RTK, only from the official source:
+   - macOS with Homebrew: brew install rtk
+   - Windows: winget install rtk-ai.rtk
+   - Linux, WSL, or macOS without Homebrew: ${CURL}
+   Never use "cargo install rtk". Make sure rtk is on my PATH.
+5. Show me the output of: rtk init -g --agent claude --dry-run
+   After I approve, run: rtk init -g --agent claude --auto-patch
+   Do NOT set up rtk-proxy, and leave telemetry off.
+6. Verify with: claude plugin list, rtk init --show, rtk gain.
+7. Finish with a short summary: what was installed, which files changed, how to undo it, and a reminder to restart Claude Code.
+
+If any command fails, show me the exact error and explain it before trying anything else.`,'Dentro de Claude Code',1);
+
+$('faq').innerHTML=[
+['rtk: command not found, o «rtk no se reconoce»',`<p>La terminal no sabe dónde está RTK. En Windows, cierra PowerShell y ábrelo de nuevo. En Mac o Linux, si usaste el script de instalación, añade su carpeta al PATH:</p>${cmd(PATHS.mac,'Mac (zsh)')}${cmd(PATHS.linux,'Linux o WSL (bash)')}`],
+['rtk --version funciona, pero rtk gain da error',`<p>Instalaste Rust Type Kit, otro proyecto con el mismo nombre. Quítalo y repite el paso de instalar RTK.</p>${cmd('cargo uninstall rtk','En tu terminal')}`],
+['rtk gain sigue en cero después de usar el agente',`<p>Comprueba el hook y reinicia el agente por completo. RTK solo actúa sobre comandos de terminal: las herramientas internas <code>Read</code>, <code>Grep</code> y <code>Glob</code> no pasan por él.</p>${cmd('rtk init --show','En tu terminal')}`],
+['PowerShell dice que la ejecución de scripts está deshabilitada',`<p>Permite scripts solo en esta ventana. Al cerrarla, vuelve a quedar como estaba.</p>${cmd('Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass','En PowerShell')}`],
+['Caveman no se enciende solo en Claude Code',`<p>Necesita Node.js 18 o superior. Compruébalo, reinicia Claude Code y, mientras tanto, enciéndelo a mano con <code>/caveman</code>.</p>${cmd('node --version\nclaude plugin list','En tu terminal')}`],
+['Plugin "caveman" not found al actualizar',`<p>Hay que usar el nombre completo, con el marketplace incluido:</p>${cmd('claude plugin update caveman@caveman','En tu terminal')}`],
+['npm error code EALLOWGIT',`<p>Desde la versión 12, npm bloquea los paquetes que vienen de git. Los comandos de esta guía ya incluyen <code>--allow-git=root</code>. Si copiaste otro, añádeselo.</p>`],
+['El agente necesita ver la salida completa de un comando',`<p>Cuando RTK recorta algo, suele indicar cómo recuperarlo. También puedes pedirle que use <code>rtk bypass</code> delante del comando:</p>${cmd('rtk bypass git diff','En tu terminal')}`],
+['Quiero que siempre arranque en ultracave',`<p>Estos comandos crean el archivo de configuración. Si ya tienes uno, lo reemplazan.</p>${cmd(`mkdir -p ~/.config/caveman\necho '{"defaultMode":"ultracave"}' > ~/.config/caveman/config.json`,'Mac, Linux o WSL')}${cmd(`New-Item -ItemType Directory -Force "$env:APPDATA\\caveman" | Out-Null\nSet-Content -Encoding ascii "$env:APPDATA\\caveman\\config.json" '{"defaultMode":"ultracave"}'`,'Windows, en PowerShell')}`]
+].map(([q,a])=>`<details><summary>${q}</summary><div>${a}</div></details>`).join('');
+
+render();
+if(document.fonts)document.fonts.ready.then(blade);
+}
+</script>
+</body>
+</html>

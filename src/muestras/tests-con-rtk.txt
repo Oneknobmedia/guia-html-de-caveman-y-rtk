@@ -1,0 +1,8 @@
+Pytest: 40 passed, 1 failed in 0.05s
+
+Failures:
+1. [FAIL] test_discount
+     tests/test_cart.py:9: in test_discount
+     E   assert 199.9 == 180
+     E    +  where 199.9 = total([(100, 2)], discount=0.1)
+[full output: rtk recall 7f510684e7a9c4c9]
